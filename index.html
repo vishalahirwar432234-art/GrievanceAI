@@ -1,0 +1,420 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrievanceAI Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 16px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.card, .stat {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+.stat h2 { color: #2563eb; }
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+textarea {
+    height: 100px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.result {
+    display: none;
+    background: #eff6ff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.complaint {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.resolve {
+    background: #15803d;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🤖 GrievanceAI</h1>
+<p>Smart Complaint Intelligence System</p>
+</header>
+
+<div class="container">
+
+<h2>Admin Dashboard</h2>
+<p>Manage and analyze public complaints.</p>
+
+<div class="stats">
+
+<div class="stat">
+<p>Total Complaints</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="stat">
+<p>Pending</p>
+<h2 id="pending">0</h2>
+</div>
+
+<div class="stat">
+<p>Repeated</p>
+<h2 id="repeated">0</h2>
+</div>
+
+<div class="stat">
+<p>Resolved</p>
+<h2 id="resolved">0</h2>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📝 Submit Complaint</h2>
+
+<label>Complaint Description</label>
+<textarea id="complaint"
+placeholder="Describe your problem..."></textarea>
+
+<label>Complaint Location</label>
+<input id="location"
+placeholder="Example: BGI College, Bhopal">
+
+<label>Department</label>
+<select id="department">
+<option>Auto Detect</option>
+<option>Water Department</option>
+<option>Electricity Department</option>
+<option>Cleaning Department</option>
+<option>IT Department</option>
+<option>Other Department</option>
+</select>
+
+<label>Priority</label>
+<select id="priority">
+<option>Medium</option>
+<option>Low</option>
+<option>High</option>
+</select>
+
+<button onclick="analyzeComplaint()">
+Analyze Complaint
+</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<div class="card">
+
+<h2>📊 Complaint History</h2>
+<div id="history"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let complaints = [];
+
+try {
+    complaints = JSON.parse(
+        localStorage.getItem("grievanceData") || "[]"
+    );
+
+    if (!Array.isArray(complaints)) complaints = [];
+} catch {
+    complaints = [];
+}
+
+// Support old saved complaints
+complaints = complaints.map(item => ({
+    ...item,
+    location: item.location || "Not provided",
+    department: item.department || "Other Department",
+    priority: item.priority || "Medium",
+    status: item.status || "Pending"
+}));
+
+function getCategory(text) {
+
+    if (/water|pipeline|tap|drinking/.test(text))
+        return "Water";
+
+    if (/electricity|power|light|current/.test(text))
+        return "Electricity";
+
+    if (/clean|garbage|dust|rubbish/.test(text))
+        return "Cleaning";
+
+    if (/wifi|internet|network/.test(text))
+        return "Internet";
+
+    return "General";
+}
+
+function getDepartment(category) {
+
+    const departments = {
+        Water: "Water Department",
+        Electricity: "Electricity Department",
+        Cleaning: "Cleaning Department",
+        Internet: "IT Department",
+        General: "Other Department"
+    };
+
+    return departments[category];
+}
+
+function analyzeComplaint() {
+
+    const text = document.getElementById("complaint")
+        .value.trim().toLowerCase();
+
+    const location = document.getElementById("location")
+        .value.trim();
+
+    const selectedDepartment =
+        document.getElementById("department").value;
+
+    const priority =
+        document.getElementById("priority").value;
+
+    const result = document.getElementById("result");
+
+    if (!text || !location) {
+        alert("Please enter complaint and location!");
+        return;
+    }
+
+    const category = getCategory(text);
+
+    const department =
+        selectedDepartment === "Auto Detect"
+        ? getDepartment(category)
+        : selectedDepartment;
+
+    const previous = complaints.filter(item =>
+        item.category === category &&
+        item.location.toLowerCase() === location.toLowerCase()
+    );
+
+    const repeated = previous.length > 0;
+
+    const causes = {
+        Water: "Possible water supply or pipeline issue.",
+        Electricity: "Possible electricity supply issue.",
+        Cleaning: "Possible cleaning management issue.",
+        Internet: "Possible network or router issue.",
+        General: "Further investigation is required."
+    };
+
+    const prevention = {
+        Water: "Inspect pipelines and schedule regular maintenance.",
+        Electricity: "Inspect electrical systems regularly.",
+        Cleaning: "Create and monitor a cleaning schedule.",
+        Internet: "Monitor network equipment regularly.",
+        General: "Investigate the issue and monitor complaints."
+    };
+
+    const item = {
+        text,
+        location,
+        category,
+        department,
+        priority,
+        repeated,
+        status: "Pending",
+        date: new Date().toLocaleString()
+    };
+
+    complaints.unshift(item);
+
+    try {
+        localStorage.setItem(
+            "grievanceData",
+            JSON.stringify(complaints)
+        );
+    } catch {
+        complaints.shift();
+        alert("Could not save complaint.");
+        return;
+    }
+
+    result.style.display = "block";
+    result.replaceChildren();
+
+    const report = [
+        ["Category", category],
+        ["Location", location],
+        ["Department", department],
+        ["Priority", priority],
+        ["Repeated Issue", repeated ? "Yes" : "No"],
+        ["Possible Root Cause", causes[category]],
+        ["Prevention Suggestion", prevention[category]]
+    ];
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Analysis Report";
+    result.appendChild(heading);
+
+    report.forEach(([label, value]) => {
+        const p = document.createElement("p");
+        p.textContent = label + ": " + value;
+        result.appendChild(p);
+    });
+
+    document.getElementById("complaint").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("department").value = "Auto Detect";
+    document.getElementById("priority").value = "Medium";
+
+    updateDashboard();
+}
+
+function resolveComplaint(index) {
+
+    complaints[index].status = "Resolved";
+
+    localStorage.setItem(
+        "grievanceData",
+        JSON.stringify(complaints)
+    );
+
+    updateDashboard();
+}
+
+function updateDashboard() {
+
+    document.getElementById("total").textContent =
+        complaints.length;
+
+    document.getElementById("pending").textContent =
+        complaints.filter(x => x.status === "Pending").length;
+
+    document.getElementById("resolved").textContent =
+        complaints.filter(x => x.status === "Resolved").length;
+
+    document.getElementById("repeated").textContent =
+        complaints.filter(x => x.repeated).length;
+
+    const history = document.getElementById("history");
+    history.replaceChildren();
+
+    if (complaints.length === 0) {
+        history.textContent = "No complaints yet.";
+        return;
+    }
+
+    complaints.forEach((item, index) => {
+
+        const div = document.createElement("div");
+        div.className = "complaint";
+
+        const title = document.createElement("h3");
+        title.textContent = item.category;
+
+        const details = document.createElement("p");
+        details.textContent = item.text;
+
+        const info = document.createElement("p");
+        info.textContent =
+            "Location: " + item.location +
+            " | Department: " + item.department;
+
+        const priority = document.createElement("p");
+        priority.textContent = "Priority: " + item.priority;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + item.status;
+
+        div.append(title, details, info, priority, status);
+
+        if (item.repeated) {
+            const repeat = document.createElement("p");
+            repeat.textContent = "Repeated issue detected";
+            div.appendChild(repeat);
+        }
+
+        if (item.status === "Pending") {
+            const button = document.createElement("button");
+            button.className = "resolve";
+            button.textContent = "Mark as Resolved";
+
+            button.onclick = () => resolveComplaint(index);
+
+            div.appendChild(button);
+        }
+
+        history.appendChild(div);
+    });
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
