@@ -1,388 +1,217 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102448">
-<title>GrievanceAI - Smart Complaint Portal</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827">
+<title>GrievanceAI — Civic Desk</title>
+<style>
+:root{--ink:#182230;--muted:#7b8795;--line:#e8edf2;--paper:#f6f8fb;--white:#fff;--nav:#111b2c;--blue:#4169e1;--blue2:#edf2ff;--mint:#e8f7f0;--green:#23845b;--amber:#fff4dc;--red:#ffebe9;--shadow:0 12px 36px rgba(23,38,60,.06}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0} .app{min-height:100vh;display:grid;grid-template-columns:246px minmax(0,1fr)}
+.sidebar{background:var(--nav);color:#eaf0fa;padding:27px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#7390ff,#4266dc);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 18px #4266dc44}.brand strong{display:block;font-size:17px;letter-spacing:-.3px}.brand small{color:#8f9bb0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.navlabel{font-size:10px;letter-spacing:1.8px;color:#75839a;padding:0 12px;margin-bottom:9px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#9eabc0;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:550}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button.active,.nav button:hover{background:#25334a;color:white}.nav button.active{box-shadow:inset 3px 0 #7893ff}.sidefoot{margin-top:auto;border:1px solid #29374c;background:#1a273a;border-radius:15px;padding:15px}.sidefoot b{display:block;font-size:13px}.sidefoot p{margin:6px 0 12px;color:#98a6ba;font-size:12px}.online{display:flex;align-items:center;gap:7px;color:#b9e8d0;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#4bd29b;display:inline-block}
+main{min-width:0;padding:30px clamp(18px,4vw,54px) 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:31px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:#344052;font-weight:650}.topright{display:flex;align-items:center;gap:12px}.datepill{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 13px;color:#6d7886;font-size:12px}.avatar{width:38px;height:38px;border-radius:13px;background:#e8edff;color:#4564d8;display:grid;place-items:center;font-weight:800}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.intro h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.2px;line-height:1.15;margin:8px 0}.intro p{color:var(--muted);margin:9px 0 0}.primary{background:var(--blue);color:white;padding:12px 17px;border-radius:12px;font-weight:700;box-shadow:0 7px 16px #4169e126;white-space:nowrap}.primary:hover{background:#3157d0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:23px}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stathead{display:flex;align-items:center;justify-content:space-between;color:#788493;font-size:12px;font-weight:600}.staticon{width:34px;height:34px;border-radius:11px;background:#f0f3ff;display:grid;place-items:center;font-size:16px}.stat strong{display:block;font-size:31px;letter-spacing:-1px;margin:10px 0 4px}.stat small{font-size:11px;color:#8b96a3}.stat small em{font-style:normal;color:var(--green);font-weight:700}.columns{display:grid;grid-template-columns:minmax(300px,.83fr) minmax(0,1.3fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0}.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:18px}.panelhead h2{font-size:17px;letter-spacing:-.4px;margin:0}.panelhead p{font-size:12px;color:var(--muted);margin:5px 0 0}.mini-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8994a2;font-weight:800}
+label{display:block;font-size:12px;font-weight:750;color:#455164;margin:15px 0 7px}.field,textarea,select{width:100%;border:1px solid #e3e8ef;background:#fbfcfe;color:#243144;border-radius:11px;padding:12px 13px;outline:none;transition:border .15s,box-shadow .15s}.field:focus,textarea:focus,select:focus{border-color:#91a5ff;box-shadow:0 0 0 3px #4169e116;background:white}textarea{min-height:105px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formsubmit{width:100%;margin-top:18px;padding:13px;border-radius:11px;font-weight:750}.hint{font-size:11px;color:#8a95a3;margin-top:9px}.result{display:none;margin-top:14px;background:var(--mint);border:1px solid #ccebdc;color:#236c4d;border-radius:12px;padding:14px;font-size:12px;overflow-wrap:anywhere}.result b{display:block;font-size:14px;margin-bottom:4px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.searchwrap{flex:1;min-width:150px;position:relative}.searchwrap .field{padding-left:37px}.searchwrap span{position:absolute;left:13px;top:10px;color:#9aa4b0}.toolbar select{width:auto;min-width:125px;padding:10px 12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#929dab;font-weight:800;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid #f0f3f6;font-size:12px;color:#536071;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.complaintname{font-size:13px;color:#273448;font-weight:750;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subline{font-size:10px;color:#9aa4b0;margin-top:4px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:5px 9px;font-size:10px;font-weight:800;white-space:nowrap}.pill.pending{background:var(--amber);color:#a36a0c}.pill.resolved{background:var(--mint);color:#237a55}.pill.high{background:var(--red);color:#b84e46}.pill.medium{background:var(--blue2);color:#4c65c8}.pill.low{background:#f0f3f6;color:#6f7c8b}.rowaction{background:#f3f5ff;color:#4962cf;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800}.empty{text-align:center;padding:35px 12px;color:#8b96a3;font-size:12px}.tablefoot{display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);color:#9aa4b0;font-size:11px}.toast{position:fixed;right:24px;bottom:24px;background:#17243a;color:white;border-radius:13px;padding:13px 17px;box-shadow:0 12px 32px #0b152a33;font-size:13px;display:none;z-index:10}.footer{margin-top:24px;color:#a2acb8;font-size:11px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:1100px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.panel.formpanel{max-width:none}}
+@media(max-width:720px){.app{display:block}.sidebar{padding:14px 15px;gap:14px}.brand{padding:0}.sidebar .navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 12px}.nav button.active{box-shadow:inset 0 -3px #7893ff}.main{padding:0}main{padding:20px 15px}.topbar{margin-bottom:22px}.datepill{display:none}.intro{align-items:flex-start;flex-direction:column}.intro .primary{width:100%}.stats{gap:10px}.stat{padding:15px}.stat strong{font-size:26px}.panel{padding:17px}.footer{flex-direction:column}}
+@media(max-width:390px){.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stathead{font-size:10px}.topright{gap:7px}}
+</style>
+<style>
+/* Colorful glass + soft 3D visual refresh */
+:root{
+ --ink:#1d2340;--muted:#737c99;--line:rgba(255,255,255,.72);--paper:#f3f2ff;--white:#fff;
+ --nav:#211b45;--blue:#6658e8;--blue2:#efedff;--mint:#e4fbf3;--green:#168b68;
+ --amber:#fff2d8;--red:#ffe6ed;--shadow:0 18px 45px rgba(78,66,160,.12)
+}
+body{
+ background:
+  radial-gradient(ellipse at 10% 5%,rgba(255,183,214,.55),transparent 32%),
+  radial-gradient(ellipse at 92% 12%,rgba(165,199,255,.58),transparent 30%),
+  radial-gradient(ellipse at 75% 90%,rgba(190,255,226,.55),transparent 35%),
+  linear-gradient(135deg,#f9f5ff 0%,#eef4ff 48%,#fff4fa 100%);
+ background-attachment:fixed
+}
+.app{perspective:1400px}
+.sidebar{
+ background:linear-gradient(160deg,#211b45 0%,#322b68 55%,#4b3e91 100%);
+ box-shadow:12px 0 35px rgba(50,39,112,.16);position:relative;z-index:2
+}
+.brandmark{
+ background:linear-gradient(145deg,#ffb4d8,#8e83ff 58%,#68d9ff);
+ color:#fff;box-shadow:0 10px 0 rgba(22,17,65,.22),0 18px 30px rgba(128,111,255,.4);
+ transform:translateY(-2px)
+}
+.nav button{transition:transform .22s,background .22s,box-shadow .22s}
+.nav button:hover{transform:translateX(4px);background:rgba(255,255,255,.12)}
+.nav button.active{background:linear-gradient(100deg,rgba(157,145,255,.34),rgba(255,255,255,.08));box-shadow:inset 3px 0 #ffb7df,0 8px 20px #100d3c33}
+.sidefoot{background:linear-gradient(145deg,#332b69,#29214f);box-shadow:inset 0 1px rgba(255,255,255,.12),0 12px 25px #15103855}
+main{position:relative;isolation:isolate}
+main:before,main:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none;z-index:-1}
+main:before{width:210px;height:210px;right:5%;top:10px;background:radial-gradient(circle at 35% 30%,#fff9ff,#c8bfff 40%,#b5d8ff 70%,transparent 72%);opacity:.6}
+main:after{width:160px;height:160px;left:20%;bottom:8%;background:radial-gradient(circle at 30% 30%,#fff,#ffcae4 45%,#ffd9a9 70%,transparent 72%);opacity:.5}
+.datepill,.avatar{border:1px solid rgba(255,255,255,.85);box-shadow:0 7px 18px rgba(75,66,155,.10);backdrop-filter:blur(12px)}
+.avatar{background:linear-gradient(145deg,#ffd0e6,#c8c2ff);color:#5544bd;box-shadow:0 5px 0 #9b8de3,0 13px 24px #7e6ae933}
+.eyebrow{color:#7c56d8}
+.intro h1{background:linear-gradient(100deg,#30275f,#6658e8 45%,#d15da9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary{background:linear-gradient(135deg,#7b6df2,#5b50d7 58%,#4b83e8);box-shadow:0 6px 0 #3d39a8,0 16px 26px rgba(92,80,215,.27);transition:transform .18s,box-shadow .18s,filter .18s}
+.primary:hover{background:linear-gradient(135deg,#9285ff,#6559e8 58%,#5797f5);transform:translateY(-3px);box-shadow:0 9px 0 #3d39a8,0 22px 30px rgba(92,80,215,.3);filter:saturate(1.08)}
+.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #3d39a8,0 8px 15px rgba(92,80,215,.2)}
+.stat{
+ border:1px solid rgba(255,255,255,.88);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,247,255,.84));
+ box-shadow:0 7px 0 rgba(105,91,189,.08),0 18px 35px rgba(79,70,150,.12),inset 0 1px 0 #fff;
+ transform:translateZ(0);transition:transform .25s,box-shadow .25s
+}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#ff9fce,#8c7bff,#7ed8ff,#8ce5bd);opacity:.9}
+.stat:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 12px 0 rgba(105,91,189,.07),0 27px 45px rgba(79,70,150,.18),inset 0 1px 0 #fff}
+.stat:nth-child(2) .staticon{background:linear-gradient(145deg,#fff0d2,#ffdca2);color:#ba7c1e}
+.stat:nth-child(3) .staticon{background:linear-gradient(145deg,#d8fff1,#a6efd4);color:#168b68}
+.stat:nth-child(4) .staticon{background:linear-gradient(145deg,#ffe0ef,#ffc1df);color:#c14b91}
+.stat:nth-child(1) .staticon{background:linear-gradient(145deg,#e7e2ff,#c9c1ff);color:#6658d8}
+.stat strong{color:#28224f;text-shadow:0 2px 0 #fff}
+.panel{
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(249,248,255,.88));
+ border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 0 rgba(106,91,187,.07),0 22px 48px rgba(78,66,160,.13),inset 0 1px 0 #fff;
+ transition:transform .25s,box-shadow .25s;backdrop-filter:blur(16px)
+}
+.panel:hover{transform:translateY(-3px);box-shadow:0 10px 0 rgba(106,91,187,.06),0 28px 55px rgba(78,66,160,.17),inset 0 1px 0 #fff}
+.panelhead h2{color:#30275f}
+.panelhead .staticon{background:linear-gradient(145deg,#e9e4ff,#d9f0ff);color:#6658d8;box-shadow:inset 0 1px #fff,0 4px 10px #7765d822}
+.field,textarea,select{background:rgba(255,255,255,.78);border-color:#e5e1fa;box-shadow:inset 0 2px 4px rgba(81,68,154,.04)}
+.field:focus,textarea:focus,select:focus{border-color:#a69bff;box-shadow:0 0 0 4px #8e7cff20,0 5px 14px #7e6ae912}
+.result{background:linear-gradient(135deg,#e3fff4,#f0eaff);border-color:#c8f0e1;color:#286b65}
+.tablewrap{border-radius:13px}
+tbody tr{transition:background .16s}
+tbody tr:hover{background:linear-gradient(90deg,#f8f5ff,#fff6fb)}
+.pill{box-shadow:inset 0 1px rgba(255,255,255,.8)}
+.pill.pending{background:linear-gradient(135deg,#fff5dd,#ffe8b4)}
+.pill.resolved{background:linear-gradient(135deg,#e3fff2,#c8f5e2)}
+.pill.high{background:linear-gradient(135deg,#ffe9ef,#ffd2dc)}
+.pill.medium{background:linear-gradient(135deg,#efedff,#dcd9ff)}
+.rowaction{background:linear-gradient(135deg,#f0edff,#dfddff);box-shadow:0 3px 0 #c5bff8;transition:transform .16s}
+.rowaction:hover{transform:translateY(-2px);background:linear-gradient(135deg,#e3ddff,#cfcaff)}
+.toast{background:linear-gradient(120deg,#332967,#6658d8);box-shadow:0 8px 0 #252052,0 18px 40px #2d236b55}
+@media(prefers-reduced-motion:reduce){.stat,.panel,.primary,.nav button,.rowaction{transition:none}}
+</style>
+
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-header{background:linear-gradient(120deg,#102448,#2563eb);color:white;padding:25px 18px}
-.header,main{max-width:1100px;margin:auto}
-header h1{margin:0;font-size:28px}
-header p{color:#dbeafe;margin-bottom:0}
-main{padding:20px}
-.welcome{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.muted{color:#64748b}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
-.stat,.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0001}
-.stat p{color:#64748b;margin:0}
-.stat h2{font-size:30px;color:#2563eb;margin:12px 0 0}
-.layout{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;background:white}
-textarea{min-height:115px;resize:vertical}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px 15px;font-size:14px;font-weight:bold}
-.primary{width:100%;background:#2563eb;color:white;margin-top:16px}
-.primary:hover{background:#1d4ed8}
-.result{display:none;background:#eff6ff;border:1px solid #bfdbfe;padding:15px;border-radius:10px;margin-top:16px;overflow-wrap:anywhere}
-.toolbar{display:grid;grid-template-columns:1fr 150px;gap:10px;margin:14px 0}
-.complaint{padding:16px 0;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}
-.complaint h3{margin:0 0 8px}
-.complaint p{color:#475569;line-height:1.5;margin:7px 0}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px}
-.pending{background:#fef3c7;color:#92400e}
-.resolved{background:#dcfce7;color:#166534}
-.high{background:#fee2e2;color:#991b1b}
-.medium{background:#dbeafe;color:#1e40af}
-.low{background:#f1f5f9;color:#475569}
-.repeated{background:#fce7f3;color:#9d174d}
-.resolve{background:#15803d;color:white;margin-top:8px}
-.empty{text-align:center;padding:30px 10px;color:#64748b}
-footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
-@media(max-width:750px){
-.stats{grid-template-columns:1fr 1fr}
-.layout{grid-template-columns:1fr}
-}
-@media(max-width:420px){
-main{padding:12px}
-.stat,.card{padding:15px}
-.toolbar{grid-template-columns:1fr}
-header h1{font-size:23px}
-}
+:root{--blue:#315de8;--nav:#17213a;--paper:#f5f7fc;--ink:#18243a;--muted:#75829a;--line:#e5eaf3;--shadow:0 12px 30px rgba(28,48,95,.07)}
+body{background:#f5f7fc;background-image:radial-gradient(ellipse at 90% 0%,#e7edff 0,transparent 34%),radial-gradient(ellipse at 4% 18%,#f4eaff 0,transparent 26%)}
+.sidebar{background:linear-gradient(180deg,#18223b,#202e50 72%,#263966);box-shadow:10px 0 32px #1b2b4c16}
+.brandmark{border-radius:12px;background:linear-gradient(145deg,#4e83ff,#5e50d9);box-shadow:0 5px 0 #2f4da8,0 12px 24px #526be444}
+.brand strong{letter-spacing:-.5px}
+.nav button{transition:all .2s ease}
+.nav button.active{background:linear-gradient(100deg,#344d83,#293b64);box-shadow:inset 3px 0 #7da4ff,0 7px 18px #101a3033}
+main{max-width:1700px;margin:auto}
+.topbar{border-bottom:1px solid #e8ecf4;padding-bottom:17px}
+.crumb b{color:#253451}
+.datepill{background:#fff;border-color:#e3e8f2;box-shadow:0 4px 12px #243c6610}
+.intro{padding:3px 0 20px}
+.intro h1{font-size:clamp(27px,3vw,37px);letter-spacing:-1.3px;color:#1c2a45}
+.intro p{max-width:570px}
+.eyebrow{color:#4268d8}
+.primary{background:linear-gradient(135deg,#4778f5,#3158d8);box-shadow:0 5px 0 #2443ad,0 12px 22px #4268dc2a;transition:transform .18s,box-shadow .18s}
+.primary:hover{background:linear-gradient(135deg,#5b89ff,#3b62e4);transform:translateY(-2px);box-shadow:0 7px 0 #2443ad,0 17px 26px #4268dc35}
+.stat{border:1px solid #e8edf6;box-shadow:0 5px 0 #e9edf6,0 14px 28px #203c6810;transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 8px 0 #e4e9f5,0 20px 34px #203c6818}
+.stat:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;right:-28px;bottom:-36px;background:linear-gradient(145deg,#edf1ff,#e7e1ff);opacity:.65}
+.stat strong{position:relative;z-index:1;color:#202e49}
+.stat:nth-child(2) .staticon{background:#fff2d9;color:#bd821c}
+.stat:nth-child(3) .staticon{background:#e2f8ef;color:#21845f}
+.stat:nth-child(4) .staticon{background:#f1eaff;color:#7958c9}
+.panel{border-color:#e7ecf5;box-shadow:0 6px 0 #e9edf5,0 18px 38px #1d37670c;transition:transform .2s,box-shadow .2s}
+.panel:hover{transform:translateY(-2px);box-shadow:0 8px 0 #e7ebf4,0 23px 42px #1d376712}
+.panelhead h2{color:#1e2b45}
+.mini-label{color:#5571d5}
+.staticon{background:#eef2ff;color:#4c67d8}
+.field,textarea,select{border-color:#e0e6f0;background:#fbfcff}
+.field:focus,textarea:focus,select:focus{border-color:#8da5ff;box-shadow:0 0 0 4px #4268e815}
+.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(115px,auto));gap:9px}
+.toolbar select{width:100%;min-width:0;background-color:#fbfcff}
+.searchwrap .field{padding-left:38px}
+.searchwrap span{font-size:19px;top:8px}
+.tablewrap{border:1px solid #edf0f6;border-radius:13px;background:#fff}
+table{min-width:590px}
+th{background:#f8faff;color:#8793a8;border-bottom-color:#e8edf5;padding:13px 12px}
+td{padding:14px 12px}
+tbody tr:hover{background:#f7f9ff}
+.complaintname{max-width:250px}
+.subline{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{border:1px solid transparent}
+.pill.pending{background:#fff4df;border-color:#ffebc5;color:#a36d15}
+.pill.resolved{background:#e6f8ef;border-color:#c9efdc;color:#237c57}
+.pill.high{background:#ffebed;border-color:#ffd5db;color:#b64958}
+.pill.medium{background:#edf1ff;border-color:#dce4ff;color:#4d63c7}
+.pill.low{background:#f1f4f8;border-color:#e5eaf0;color:#6f7d91}
+.rowaction{background:#edf2ff;border:1px solid #dce5ff;color:#4162d0;box-shadow:0 2px 0 #d9e1fa}
+.rowaction:hover{background:#e1e9ff;transform:translateY(-1px)}
+.result{background:linear-gradient(120deg,#e9f9f2,#f0f3ff);border-color:#d3eddf}
+.tablefoot{align-items:center}
+.footer{padding:16px 2px}
+@media(max-width:980px){.toolbar{grid-template-columns:1fr 1fr}.searchwrap{grid-column:1/-1}}
+@media(max-width:720px){.topbar{padding-bottom:12px}.toolbar{grid-template-columns:1fr 1fr}.searchwrap{grid-column:1/-1}.intro h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
+
 </head>
-
-<body>
-
-<header>
-<div class="header">
-<h1>🤖 GrievanceAI</h1>
-<p>Smart Public Grievance Management Portal</p>
-</div>
-</header>
-
-<main>
-
-<div class="welcome">
-<div>
-<h2>Admin Dashboard</h2>
-<p class="muted">Monitor and manage public complaints.</p>
-</div>
-<span class="tag resolved">● System Online</span>
-</div>
-
-<section class="stats">
-<div class="stat"><p>Total Complaints</p><h2 id="total">0</h2></div>
-<div class="stat"><p>Pending</p><h2 id="pending">0</h2></div>
-<div class="stat"><p>Repeated Issues</p><h2 id="repeated">0</h2></div>
-<div class="stat"><p>Resolved</p><h2 id="resolved">0</h2></div>
-</section>
-
-<section class="layout">
-
-<div class="card">
-<h2>📝 Submit Complaint</h2>
-<p class="muted">Enter your grievance details below.</p>
-
-<form id="complaintForm">
-
-<label for="complaint">Complaint Description</label>
-<textarea id="complaint" required placeholder="Describe your problem..."></textarea>
-
-<label for="location">Complaint Location</label>
-<input id="location" required placeholder="Example: Bhopal, Madhya Pradesh">
-
-<label for="department">Department</label>
-<select id="department">
-<option value="Auto Detect">Auto Detect</option>
-<option>Water Department</option>
-<option>Electricity Department</option>
-<option>Cleaning Department</option>
-<option>IT Department</option>
-<option>Other Department</option>
-</select>
-
-<label for="priority">Priority</label>
-<select id="priority">
-<option>Medium</option>
-<option>Low</option>
-<option>High</option>
-</select>
-
-<button class="primary" type="submit">Analyze & Submit Complaint</button>
-</form>
-
-<div class="result" id="result" aria-live="polite"></div>
-</div>
-
-<div class="card">
-<h2>📊 Complaint History</h2>
-<p class="muted">Search and manage complaints.</p>
-
-<div class="toolbar">
-<input id="search" placeholder="Search complaints...">
-<select id="filter">
-<option value="All">All Status</option>
-<option value="Pending">Pending</option>
-<option value="Resolved">Resolved</option>
-</select>
-</div>
-
-<div id="history"></div>
-</div>
-
-</section>
-</main>
-
-<footer>GrievanceAI · Smart Public Grievance Management System</footer>
-
+<body><div class="app">
+<aside class="sidebar"><div class="brand"><div class="brandmark">✦</div><div><strong>GrievanceAI</strong><small>Civic desk</small></div></div>
+<div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" type="button"><span class="ico">▦</span> Overview</button><button type="button" id="navSubmit"><span class="ico">＋</span> New complaint</button><button type="button" id="navHistory"><span class="ico">☷</span> Complaint records</button></nav></div>
+<div class="sidefoot"><b>Service status</b><p>Local complaint workspace is ready.</p><div class="online"><i class="dot"></i> All systems operational</div></div></aside>
+<main><div class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b>Overview</b></div><div class="topright"><div class="datepill" id="today"></div><div class="avatar">AD</div></div></div>
+<section class="intro"><div><div class="eyebrow">Public service · Admin</div><h1>Good day, Admin <span style="color:#4169e1">✦</span></h1><p>Keep track of community concerns and move every issue forward.</p></div><button class="primary" id="newBtn">＋ &nbsp; Create complaint</button></section>
+<section class="stats"><article class="stat"><div class="stathead">Total complaints <span class="staticon">▤</span></div><strong id="total">0</strong><small>All submitted records</small></article><article class="stat"><div class="stathead">Awaiting action <span class="staticon">◷</span></div><strong id="pending">0</strong><small><em>●</em> Needs attention</small></article><article class="stat"><div class="stathead">Resolved <span class="staticon">✓</span></div><strong id="resolved">0</strong><small>Marked as completed</small></article><article class="stat"><div class="stathead">Repeated issues <span class="staticon">↻</span></div><strong id="repeated">0</strong><small>Same category & location</small></article></section>
+<section class="columns"><article class="panel formpanel" id="formPanel"><div class="panelhead"><div><div class="mini-label">Intake</div><h2>Submit a complaint</h2><p>Capture the issue and its location.</p></div><span class="staticon">✎</span></div>
+<form id="complaintForm"><label for="complaint">Issue description</label><textarea id="complaint" required maxlength="1200" placeholder="Tell us what happened…"></textarea><div class="two"><div><label for="location">Location</label><input class="field" id="location" required placeholder="Area / city"></div><div><label for="prioritySelect">Priority</label><select id="prioritySelect"><option>Medium</option><option>Low</option><option>High</option></select></div></div><label for="department">Department</label><select id="department"><option value="Auto Detect">Auto detect department</option><option>Water Department</option><option>Electricity Department</option><option>Cleaning Department</option><option>IT Department</option><option>Other Department</option></select><button class="primary formsubmit" type="submit">Analyze &amp; save complaint&nbsp; →</button><div class="hint">Saved in this browser on this device.</div></form><div class="result" id="result" aria-live="polite"></div></article>
+<article class="panel" id="historyPanel"><div class="panelhead"><div><div class="mini-label">Records</div><h2>Complaint activity</h2><p>Search, filter and update submitted issues.</p></div><span class="staticon">☷</span></div><div class="toolbar">
+<div class="searchwrap"><span>⌕</span><input class="field" id="search" aria-label="Search complaints" placeholder="Search ID, issue, location, department…"></div>
+<select id="filter" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>Resolved</option></select>
+<select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Water</option><option>Electricity</option><option>Cleaning</option><option>Internet</option><option>General</option></select>
+<select id="sortFilter" aria-label="Sort complaints"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="priority">High priority</option><option value="az">Category A–Z</option></select>
+</div><div class="tablewrap"><table><thead><tr><th>Complaint</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="history"></tbody></table></div><div class="tablefoot"><span id="recordCount">0 records</span><span>Latest first</span></div></article></section>
+<div class="footer"><span>GrievanceAI · Civic complaint management</span><span>Designed for a clearer public-service workflow</span></div></main></div><div class="toast" id="toast" role="status"></div>
 <script>
-let complaints=[];
-
-try{
-const saved=JSON.parse(localStorage.getItem("grievanceData")||"[]");
-complaints=Array.isArray(saved)?saved:[];
-}catch(error){
-complaints=[];
+const $=id=>document.getElementById(id);let complaints=[];
+try{const saved=JSON.parse(localStorage.getItem('grievanceData')||'[]');complaints=Array.isArray(saved)?saved:[]}catch(e){complaints=[]}
+complaints=complaints.map((x,i)=>({...x,id:x.id||'GRV-OLD-'+(i+1),location:x.location||'Not provided',department:x.department||'Other Department',priority:x.priority||'Medium',status:x.status||'Pending',date:x.date||new Date().toLocaleString()}));
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+function save(){try{localStorage.setItem('grievanceData',JSON.stringify(complaints));return true}catch(e){alert('Unable to save in this browser.');return false}}
+function category(s){if(/water|pipe|tap|जल|पानी|नल/i.test(s))return'Water';if(/electric|power|light|current|बिजली/i.test(s))return'Electricity';if(/clean|garbage|dust|कचरा|सफाई/i.test(s))return'Cleaning';if(/wifi|internet|network|इंटरनेट/i.test(s))return'Internet';return'General'}
+function dept(c){return({Water:'Water Department',Electricity:'Electricity Department',Cleaning:'Cleaning Department',Internet:'IT Department',General:'Other Department'})[c]}
+function submit(e){e.preventDefault();const text=$('complaint').value.trim(),location=$('location').value.trim(),priority=$('prioritySelect').value,chosen=$('department').value;if(!text||!location)return;const cat=category(text),department=chosen==='Auto Detect'?dept(cat):chosen;const repeated=complaints.some(x=>x.category===cat&&String(x.location).toLowerCase()===location.toLowerCase());const item={id:'GRV-'+Date.now(),text,location,category:cat,department,priority,repeated,status:'Pending',date:new Date().toLocaleString()};complaints.unshift(item);if(!save()){complaints.shift();return}showResult(item);$('complaintForm').reset();render();toast('Complaint saved successfully')}
+function showResult(x){const r=$('result');r.replaceChildren();const b=document.createElement('b');b.textContent='Complaint received';const p=document.createElement('div');p.textContent=x.id+' · '+x.department+' · '+(x.repeated?'Repeated issue detected':'New issue');r.append(b,p);r.style.display='block'}
+function render(){
+ $('total').textContent=complaints.length;
+ $('pending').textContent=complaints.filter(x=>x.status==='Pending').length;
+ $('resolved').textContent=complaints.filter(x=>x.status==='Resolved').length;
+ $('repeated').textContent=complaints.filter(x=>x.repeated).length;
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value,cat=$('categoryFilter').value,sort=$('sortFilter').value;
+ let list=complaints.filter(x=>{
+  const hay=[x.id,x.text,x.location,x.department,x.category,x.priority,x.status].join(' ').toLowerCase();
+  return hay.includes(q)&&(f==='All'||x.status===f)&&(cat==='All'||x.category===cat);
+ });
+ const priorityRank={High:0,Medium:1,Low:2};
+ if(sort==='oldest')list=list.slice().reverse();
+ else if(sort==='priority')list=list.slice().sort((a,b)=>(priorityRank[a.priority]??3)-(priorityRank[b.priority]??3));
+ else if(sort==='az')list=list.slice().sort((a,b)=>String(a.category).localeCompare(String(b.category)));
+ const body=$('history');body.replaceChildren();
+ if(!list.length){
+  const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='empty';
+  td.textContent=complaints.length?'No matching complaints. Try clearing a filter or changing your search.':'No complaints yet — create your first record using the form.';
+  tr.append(td);body.append(tr)
+ }else list.forEach(x=>{
+  const tr=document.createElement('tr'),c=document.createElement('td');
+  const name=document.createElement('div');name.className='complaintname';name.textContent=(x.category||'General')+' complaint';
+  const meta=document.createElement('div');meta.className='subline';meta.title=(x.text||'')+' · '+x.location;meta.textContent=x.id+' · '+x.location+' · '+(x.text||'');
+  c.append(name,meta);
+  const pr=document.createElement('td'),pt=document.createElement('span');pt.className='pill '+String(x.priority||'Medium').toLowerCase();pt.textContent=x.priority||'Medium';pr.append(pt);
+  const st=document.createElement('td'),sp=document.createElement('span');sp.className='pill '+String(x.status||'Pending').toLowerCase();sp.textContent=x.status||'Pending';st.append(sp);
+  const ac=document.createElement('td');
+  if(x.status==='Pending'){const bt=document.createElement('button');bt.className='rowaction';bt.textContent='Resolve';bt.setAttribute('aria-label','Mark '+x.id+' resolved');bt.addEventListener('click',()=>resolve(x.id));ac.append(bt)}
+  else{const done=document.createElement('span');done.style.color='#8793a8';done.textContent='Completed';ac.append(done)}
+  tr.append(c,pr,st,ac);body.append(tr)
+ });
+ $('recordCount').textContent=list.length+' of '+complaints.length+' record'+(complaints.length===1?'':'s')
 }
-
-complaints=complaints.map((item,index)=>({
-...item,
-id:item.id||("GRV-OLD-"+(index+1)),
-location:item.location||"Not provided",
-department:item.department||"Other Department",
-priority:item.priority||"Medium",
-status:item.status||"Pending",
-date:item.date||new Date().toLocaleString()
-}));
-
-function saveData(){
-try{
-localStorage.setItem("grievanceData",JSON.stringify(complaints));
-return true;
-}catch(error){
-alert("Could not save complaint data.");
-return false;
-}
-}
-
-function getCategory(text){
-if(/water|pipeline|tap|drinking|पानी|जल|नल/i.test(text))return "Water";
-if(/electricity|power|light|current|बिजली|बत्ती/i.test(text))return "Electricity";
-if(/clean|garbage|dust|rubbish|कचरा|सफाई/i.test(text))return "Cleaning";
-if(/wifi|internet|network|इंटरनेट/i.test(text))return "Internet";
-return "General";
-}
-
-function getDepartment(category){
-const departments={
-Water:"Water Department",
-Electricity:"Electricity Department",
-Cleaning:"Cleaning Department",
-Internet:"IT Department",
-General:"Other Department"
-};
-return departments[category];
-}
-
-function submitComplaint(event){
-event.preventDefault();
-
-const text=document.getElementById("complaint").value.trim();
-const location=document.getElementById("location").value.trim();
-const selectedDepartment=document.getElementById("department").value;
-const priority=document.getElementById("priority").value;
-
-if(!text||!location){
-alert("Please enter complaint and location.");
-return;
-}
-
-const category=getCategory(text);
-
-const department=selectedDepartment==="Auto Detect"
-?getDepartment(category)
-:selectedDepartment;
-
-const repeated=complaints.some(item=>
-item.category===category&&
-item.location.toLowerCase()===location.toLowerCase()
-);
-
-const item={
-id:"GRV-"+Date.now(),
-text:text,
-location:location,
-category:category,
-department:department,
-priority:priority,
-repeated:repeated,
-status:"Pending",
-date:new Date().toLocaleString()
-};
-
-complaints.unshift(item);
-
-if(!saveData()){
-complaints.shift();
-return;
-}
-
-showResult(item);
-document.getElementById("complaintForm").reset();
-updateDashboard();
-}
-
-function showResult(item){
-const result=document.getElementById("result");
-result.replaceChildren();
-
-const heading=document.createElement("h3");
-heading.textContent="Complaint Submitted Successfully!";
-result.appendChild(heading);
-
-const details=[
-"Complaint ID: "+item.id,
-"Category: "+item.category,
-"Department: "+item.department,
-"Priority: "+item.priority,
-"Repeated Issue: "+(item.repeated?"Yes":"No")
-];
-
-details.forEach(line=>{
-const p=document.createElement("p");
-p.textContent=line;
-result.appendChild(p);
-});
-
-const note=document.createElement("p");
-note.textContent="Your complaint has been saved in this browser.";
-result.appendChild(note);
-
-result.style.display="block";
-}
-
-function resolveComplaint(id){
-const item=complaints.find(x=>x.id===id);
-if(!item)return;
-
-item.status="Resolved";
-
-if(saveData()){
-updateDashboard();
-}
-}
-
-function makeTag(text,className){
-const span=document.createElement("span");
-span.className="tag "+className;
-span.textContent=text;
-return span;
-}
-
-function updateDashboard(){
-document.getElementById("total").textContent=complaints.length;
-
-document.getElementById("pending").textContent=
-complaints.filter(x=>x.status==="Pending").length;
-
-document.getElementById("resolved").textContent=
-complaints.filter(x=>x.status==="Resolved").length;
-
-document.getElementById("repeated").textContent=
-complaints.filter(x=>x.repeated).length;
-
-renderHistory();
-}
-
-function renderHistory(){
-const history=document.getElementById("history");
-history.replaceChildren();
-
-const query=document.getElementById("search").value.toLowerCase();
-const filter=document.getElementById("filter").value;
-
-const filtered=complaints.filter(item=>{
-const searchable=[
-item.id,item.text,item.location,item.department,item.category
-].join(" ").toLowerCase();
-
-const matchesSearch=searchable.includes(query);
-const matchesStatus=filter==="All"||item.status===filter;
-
-return matchesSearch&&matchesStatus;
-});
-
-if(filtered.length===0){
-const empty=document.createElement("div");
-empty.className="empty";
-empty.textContent=complaints.length
-?"No matching complaints found."
-:"No complaints submitted yet.";
-history.appendChild(empty);
-return;
-}
-
-filtered.forEach(item=>{
-const div=document.createElement("div");
-div.className="complaint";
-
-const title=document.createElement("h3");
-title.textContent=item.category+" Complaint";
-
-const id=document.createElement("p");
-id.textContent=item.id+" · "+item.date;
-
-const description=document.createElement("p");
-description.textContent=item.text;
-
-const info=document.createElement("p");
-info.textContent="Location: "+item.location+
-" | Department: "+item.department;
-
-div.append(title,id,description,info);
-
-div.appendChild(makeTag(
-"Priority: "+item.priority,
-item.priority.toLowerCase()
-));
-
-div.appendChild(makeTag(
-item.status,
-item.status.toLowerCase()
-));
-
-if(item.repeated){
-div.appendChild(makeTag("Repeated Issue","repeated"));
-}
-
-if(item.status==="Pending"){
-const button=document.createElement("button");
-button.className="resolve";
-button.textContent="Mark as Resolved";
-button.addEventListener("click",()=>resolveComplaint(item.id));
-div.appendChild(button);
-}
-
-history.appendChild(div);
-});
-}
-
-document.getElementById("complaintForm")
-.addEventListener("submit",submitComplaint);
-
-document.getElementById("search")
-.addEventListener("input",renderHistory);
-
-document.getElementById("filter")
-.addEventListener("change",renderHistory);
-
-updateDashboard();
-</script>
-
-</body>
-</html>
+function resolve(id){const x=complaints.find(x=>x.id===id);if(!x)return;const before=x.status;x.status='Resolved';if(save()){render();toast('Complaint marked resolved')}else x.status=before}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+$('complaintForm').addEventListener('submit',submit);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);$('categoryFilter').addEventListener('change',render);$('sortFilter').addEventListener('change',render);$('newBtn').addEventListener('click',()=>$('formPanel').scrollIntoView({behavior:'smooth',block:'start'}));$('navSubmit').addEventListener('click',()=>$('formPanel').scrollIntoView({behavior:'smooth',block:'start'}));$('navHistory').addEventListener('click',()=>$('historyPanel').scrollIntoView({behavior:'smooth',block:'start'}));render();
+</script></body></html>
